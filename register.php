@@ -1,17 +1,28 @@
 <?php
 include('CONFIG/db.php');
 
+$error_message = "";
+$success_message = "";
+
 if (isset($_POST['register'])) {
     $user = mysqli_real_escape_string($conn, $_POST['username']);
     $pass = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-    // This matches the 'users' table in your phpMyAdmin screenshot
-    $sql = "INSERT INTO users (username, password, role) VALUES ('$user', '$pass', 'user')";
+    // First check if username already exists
+    $check_query = "SELECT * FROM users WHERE username = '$user'";
+    $check_result = mysqli_query($conn, $check_query);
 
-    if (mysqli_query($conn, $sql)) {
-        echo "<div class='alert alert-success'>Registration successful! <a href='login.php'>Login here</a></div>";
+    if (mysqli_num_rows($check_result) > 0) {
+        $error_message = "Username '$user' is already taken. Please choose another one.";
     } else {
-        echo "Error: " . mysqli_error($conn);
+        // Insert new user
+        $sql = "INSERT INTO users (username, password, role) VALUES ('$user', '$pass', 'user')";
+
+        if (mysqli_query($conn, $sql)) {
+            $success_message = "Registration successful!";
+        } else {
+            $error_message = "Something went wrong. Please try again.";
+        }
     }
 }
 ?>
@@ -29,6 +40,17 @@ if (isset($_POST['register'])) {
         <div class="card mx-auto shadow" style="max-width: 400px;">
             <div class="card-body">
                 <h3 class="text-center">Create Account</h3>
+
+                <?php if ($error_message): ?>
+                    <div class="alert alert-danger text-center"><?php echo $error_message; ?></div>
+                <?php endif; ?>
+
+                <?php if ($success_message): ?>
+                    <div class="alert alert-success text-center">
+                        <?php echo $success_message; ?> <a href="login.php">Login here</a>
+                    </div>
+                <?php endif; ?>
+
                 <form method="POST">
                     <div class="mb-3">
                         <label>Username</label>

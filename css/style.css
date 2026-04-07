@@ -1,40 +1,5 @@
-/* Ghibli-Inspired Color Palette */
-:root {
-    --ghibli-cream: #fdfaf0; /* Slightly warmer cream */
-    --ghibli-forest: #2d5a3f;
-    --ghibli-moss: #5f8d6d;
-    --ghibli-gold: #c6a15e;
-    --ghibli-text: #3c3c3c;
-    --paper-texture: url('https://www.transparenttextures.com/patterns/natural-paper.png');
-}
 
-body {
-    background-color: var(--ghibli-cream);
-    background-image: var(--paper-texture); /* Adds a tactile, human feel */
-    font-family: 'Lora', serif; 
-    color: var(--ghibli-text);
-    line-height: 1.6;
-}
-
-/* Warm, Organic Navbar */
-.navbar {
-    background-color: var(--ghibli-forest) !important;
-    border-bottom: 4px solid var(--ghibli-gold);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
-
-.navbar-brand {
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* Hero Section - Watercolor Aesthetic */
-.hero-section {
-    background: linear-gradient(rgba(253, 250, 240, 0.7), rgba(253, 250, 240, 0.4)),
-                url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1500&q=80');
-    background-size: cover;
- /* Ghibli-Inspired Color Palette */
+/* 1. GLOBAL VARIABLES */
 :root {
     --ghibli-cream: #fdfaf0; 
     --ghibli-forest: #2d5a3f;
@@ -42,18 +7,20 @@ body {
     --ghibli-gold: #c6a15e;
     --ghibli-text: #3c3c3c;
     /* Soft Paper Texture Overlay */
-    --paper-texture: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+    --paper-texture: url('https://transparenttextures.com');
 }
 
+/* 2. BASE STYLES */
 body {
     background-color: var(--ghibli-cream);
     background-image: var(--paper-texture);
     font-family: 'Lora', serif; 
     color: var(--ghibli-text);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
-/* Warm, Organic Navbar */
+/* 3. NAVIGATION */
 .navbar {
     background-color: var(--ghibli-forest) !important;
     border-bottom: 4px solid var(--ghibli-gold);
@@ -66,52 +33,58 @@ body {
     text-transform: uppercase;
 }
 
-/* Hero Section - Cloudy Ghibli Sky Aesthetic */
+/* 4. HERO SECTION - DARKER CAST & DESKTOP OPTIMIZED */
 .hero-section {
-    /* Using a soft, painterly cloud background */
-    background: linear-gradient(rgba(253, 250, 240, 0.6), rgba(253, 250, 240, 0.3)),
-                url('https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1500&q=80');
+    /* Increased from 0.3 to 0.5 for a stronger "cast" */
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.4)), 
+                url('../images/hero.png'); 
     background-size: cover;
-    background-position: center;
-    color: var(--ghibli-text);
-    min-height: 65vh;
+    background-position: center 30%; /* Focuses more on the shirts at the top */
+    min-height: 85vh; /* Larger desktop feel */
     display: flex;
     align-items: center;
-    border-bottom: 2px solid rgba(198, 161, 94, 0.2);
+    justify-content: center;
+    position: relative;
+    color: white;
 }
 
-/* New: Embroidery Effect Class */
-/* Apply this to your <img> tags to make the shirt designs look stitched */
-.embroidery-effect {
-    filter: contrast(110%) saturate(90%) drop-shadow(1px 1px 1px rgba(0,0,0,0.2));
-    /* Adds a slight 'woven' grain to the image itself */
+
+/* Adds the subtle painterly texture over the hero image */
+.hero-section::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
     background-image: var(--paper-texture);
-    background-blend-mode: multiply;
+    opacity: 0.2;
+    pointer-events: none;
 }
 
-/* Artistic Product Cards */
+.hero-section h1 {
+    font-weight: 700;
+    text-shadow: 2px 2px 0px var(--ghibli-cream);
+}
+
+/* 5. PRODUCT CARDS */
 .card {
     border: 1px solid rgba(198, 161, 94, 0.2);
     background: #ffffff;
     border-radius: 20px;
     overflow: hidden;
-    /* Smooth 'bouncing' transition */
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .card:hover {
-    transform: translateY(-8px) rotate(-1deg); 
+    transform: translateY(-8px) rotate(-1.5deg); 
     box-shadow: 0 20px 40px rgba(45, 90, 63, 0.15) !important;
 }
 
 .product-img {
     height: 300px;
     object-fit: cover;
-    /* Softens the digital edge to look more like a painting */
-    filter: sepia(15%) contrast(90%); 
+    filter: sepia(10%) contrast(95%); 
 }
 
-/* Hand-drawn Style Buttons */
+/* 6. BUTTONS */
 .btn-primary {
     background-color: var(--ghibli-gold) !important;
     border: 2px solid var(--ghibli-gold) !important;
@@ -119,7 +92,6 @@ body {
     border-radius: 30px;
     padding: 12px 30px;
     font-weight: 600;
-    /* Mimics a physical, pressed 3D button */
     box-shadow: 0 4px 0px #a6854e; 
     transition: all 0.2s ease;
 }
@@ -129,53 +101,63 @@ body {
     box-shadow: 0 2px 0px #a6854e;
 }
 
-.text-forest { color: var(--ghibli-forest) !important; }
-.bg-forest { background-color: var(--ghibli-forest) !important; }
-.bg-gold { background-color: var(--ghibli-gold) !important; }   background-position: center;
-    color: var(--ghibli-text);
-    min-height: 65vh;
-    display: flex;
-    align-items: center;
-    border-bottom: 1px solid rgba(198, 161, 94, 0.3);
+.btn-outline-primary {
+    border-color: var(--ghibli-forest);
+    color: var(--ghibli-forest);
 }
 
-/* Artistic Product Cards */
-.card {
-    border: 1px solid rgba(198, 161, 94, 0.2);
-    background: #ffffff;
-    border-radius: 20px; /* More rounded, friendly corners */
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.btn-outline-primary:hover {
+    background-color: var(--ghibli-forest);
+    color: white;
 }
 
-.card:hover {
-    transform: translateY(-8px) rotate(-1deg); /* Slight tilt for a "hand-placed" feel */
-    box-shadow: 0 20px 40px rgba(45, 90, 63, 0.15) !important;
-}
-
-.product-img {
-    height: 300px;
-    object-fit: cover;
-    filter: sepia(10%) contrast(95%); /* Softens the digital sharpness */
-}
-
-/* Hand-drawn Style Buttons */
-.btn-primary {
-    background-color: var(--ghibli-gold) !important;
-    border: 2px solid var(--ghibli-gold) !important;
-    color: white !important;
-    border-radius: 30px;
-    padding: 12px 30px;
-    font-weight: 600;
-    box-shadow: 0 4px 0px #a6854e; /* Gives it a "pressed" look */
-    transition: all 0.2s ease;
-}
-
-.btn-primary:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0px #a6854e;
-}
-
+/* 7. UTILITY CLASSES */
 .text-forest { color: var(--ghibli-forest) !important; }
 .bg-forest { background-color: var(--ghibli-forest) !important; }
 .bg-gold { background-color: var(--ghibli-gold) !important; }
+
+/* 8. EMBROIDERY EFFECT FOR IMAGES */
+.embroidery-effect {
+    filter: contrast(110%) saturate(90%) drop-shadow(1px 1px 1px rgba(0,0,0,0.2));
+    background-image: var(--paper-texture);
+    background-blend-mode: multiply;
+}
+
+/* Media Query for Desktop specifically */
+@media (min-width: 992px) {
+    .hero-section {
+        /* This pushes the background image down so text hits the darker clothes area */
+        background-position: center 20%; 
+        align-items: flex-start;
+        padding-top: 15vh;
+    }
+    
+    .woven-text {
+        font-size: 5.5rem !important;
+        margin-bottom: 10px;
+    }
+}
+
+/* The Main Title: "Woven with Purpose" */
+.woven-text {
+    color: var(--ghibli-cream) !important; /* Keep it bright so it's readable */
+    text-shadow: 3px 3px 0px var(--ghibli-forest); /* Add a thick forest green shadow */
+    letter-spacing: 2px;
+}
+
+/* The Quote: "I will lead them beside quiet waters." */
+.quiet-waters {
+    color: var(--ghibli-gold) !important; /* Use your signature gold */
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    /* Soft glow helps it stand out from the beige bag */
+    text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.5); 
+    opacity: 1;
+}
+
+/* Optional: Make the first word "Woven" stand out even more */
+.woven-text::first-line {
+    color: var(--ghibli-gold);
+    font-size: 1.2em;
+}

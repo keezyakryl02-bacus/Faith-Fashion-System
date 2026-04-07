@@ -42,15 +42,12 @@ include('CONFIG/db.php');
 
     <header class="hero-section text-center">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <h1 class="display-3 fw-bold mb-3">Woven with Purpose</h1>
-                    <p class="lead mb-5 fst-italic">"I will lead them beside quiet waters."</p>
-                    <a href="#shop" class="btn btn-primary btn-lg px-5 py-3">Explore the Collection</a>
-                </div>
-            </div>
+            <h1 class="display-3 fw-bold mb-3 woven-text">Woven with Purpose</h1>
+            <p class="lead mb-5 fst-italic">"I will lead them beside quiet waters."</p>
+            <a href="#shop" class="btn btn-primary btn-lg px-5 py-3">Explore the Collection</a>
         </div>
     </header>
+
 
     <main class="container my-5 py-5" id="shop">
         <div class="text-center mb-5">
