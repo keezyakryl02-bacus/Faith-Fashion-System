@@ -1,6 +1,6 @@
 <?php
 session_start();
-include('CONFIG/db.php');
+include('../app/config/db.php');
 
 if (isset($_POST['login'])) {
     $username = mysqli_real_escape_string($conn, $_POST['username']);
@@ -11,12 +11,19 @@ if (isset($_POST['login'])) {
 
     if (mysqli_num_rows($result) > 0) {
         $user = mysqli_fetch_assoc($result);
-        // Verify the hashed password from the database
+
+        // Verify hashed password and check role
         if (password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['role'] = $user['role'];
-            header("Location: index.php");
+
+            // Separate UI Redirection
+            if ($_SESSION['role'] === 'admin') {
+                header("Location: admin/index.php");
+            } else {
+                header("Location: index.php");
+            }
             exit();
         } else {
             $error = "Invalid Password!";
@@ -26,11 +33,12 @@ if (isset($_POST['login'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <title>Login - Faith & Fashion</title>
 </head>

@@ -1,6 +1,9 @@
 <?php
 session_start();
-include('CONFIG/db.php');
+include('../app/config/db.php');
+
+// Fetch dynamic products from the database
+$products_query = mysqli_query($conn, "SELECT * FROM products ORDER BY created_at DESC");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,7 +14,7 @@ include('CONFIG/db.php');
     <title>Faith & Fashion Co. | Lighted Path Apparel</title>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
@@ -28,8 +31,11 @@ include('CONFIG/db.php');
                     <li class="nav-item"><a class="nav-link px-3" href="#shop">The Collection</a></li>
                     <div class="nav-auth-wrapper ms-lg-3">
                         <?php if (isset($_SESSION['user_id'])): ?>
-                            <span class="text-light small me-2">Peace be with you, <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
-                            <a href="logout.php" class="btn btn-outline-light btn-sm">Sign Out</a>
+                            <span class="text-light small me-2">Welcome back, <strong><?php echo htmlspecialchars($_SESSION['username']); ?></strong></span>
+                            <?php if ($_SESSION['role'] === 'admin'): ?>
+                                <a href="admin/index.php" class="btn btn-warning btn-sm">Admin Panel</a>
+                            <?php endif; ?>
+                            <a href="logout.php" class="btn btn-outline-light btn-sm">Logout</a>
                         <?php else: ?>
                             <a href="login.php" class="btn btn-outline-light btn-sm me-2">Login</a>
                             <a href="register.php" class="btn btn-primary btn-sm px-4">Join Us</a>
@@ -57,50 +63,27 @@ include('CONFIG/db.php');
         </div>
 
         <div class="row g-4 justify-content-center">
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="position-relative">
-                        <img src="images/left_the_99_tee.png" class="card-img-top product-img" alt="The Shepherd's Call Tee">
-                        <span class="badge bg-forest position-absolute top-0 end-0 m-3 px-3 py-2">Just In</span>
+            <?php if (mysqli_num_rows($products_query) > 0): ?>
+                <?php while ($row = mysqli_fetch_assoc($products_query)): ?>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="position-relative">
+                                <img src="assets/images/<?php echo htmlspecialchars($row['image']); ?>" class="card-img-top product-img" alt="<?php echo htmlspecialchars($row['name']); ?>">
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <h4 class="card-title fw-bold mb-2"><?php echo htmlspecialchars($row['name']); ?></h4>
+                                <p class="text-muted small mb-2"><?php echo htmlspecialchars($row['description']); ?></p>
+                                <p class="text-forest fw-bold h5 mb-3">₱<?php echo number_format($row['price'], 2); ?></p>
+                                <button class="btn btn-outline-primary w-100 rounded-pill">View Details</button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="card-body text-center p-4">
-                        <h4 class="card-title fw-bold mb-2">The Shepherd's Call</h4>
-                        <p class="text-muted small mb-2">Embroidered cotton tee</p>
-                        <p class="text-forest fw-bold h5 mb-3">₱599.00</p>
-                        <button class="btn btn-outline-primary w-100 rounded-pill">View Details</button>
-                    </div>
+                <?php endwhile; ?>
+            <?php else: ?>
+                <div class="text-center py-5">
+                    <p class="text-muted italic">Our collection is being prepared. Check back soon!</p>
                 </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="position-relative">
-                        <img src="images/peace_be_still_tee.png" class="card-img-top product-img" alt="Peace Hoodie">
-                        <span class="badge bg-forest position-absolute top-0 end-0 m-3 px-3 py-2">Coming Soon</span>
-                    </div>
-                    <div class="card-body text-center p-4">
-                        <h4 class="card-title fw-bold mb-2">Peace Be Still Hoodie</h4>
-                        <p class="text-muted small mb-2">Cozy fleece hoodie</p>
-                        <p class="text-forest fw-bold h5 mb-3">₱1,299.00</p>
-                        <button class="btn btn-outline-primary w-100 rounded-pill">Notify Me</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
-                    <div class="position-relative">
-                        <img src="images/saved_by_grace_cap.png" class="card-img-top product-img" alt="Faith Cap">
-                        <span class="badge bg-forest position-absolute top-0 end-0 m-3 px-3 py-2">Best Seller</span>
-                    </div>
-                    <div class="card-body text-center p-4">
-                        <h4 class="card-title fw-bold mb-2">Saved by Grace Cap</h4>
-                        <p class="text-muted small mb-2">Structured dad cap</p>
-                        <p class="text-forest fw-bold h5 mb-3">₱350.00</p>
-                        <button class="btn btn-outline-primary w-100 rounded-pill">View Details</button>
-                    </div>
-                </div>
-            </div>
+            <?php endif; ?>
         </div>
     </main>
 

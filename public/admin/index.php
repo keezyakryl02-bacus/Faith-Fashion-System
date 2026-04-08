@@ -1,5 +1,16 @@
 <?php
+include('../../app/config/db.php');
+
 session_start();
+// Delete Product Logic
+if (isset($_GET['delete_product'])) {
+    $id = $_GET['delete_product'];
+    mysqli_query($conn, "DELETE FROM products WHERE id = $id");
+    header("Location: index.php");
+}
+
+// Fetch Products
+$product_list = mysqli_query($conn, "SELECT * FROM products");
 
 // Only allow admin to access this page
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
@@ -7,12 +18,11 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
-include('CONFIG/db.php');
-
 // Delete a user
 if (isset($_GET['delete_id'])) {
     $id = $_GET['delete_id'];
-    mysqli_query($conn, "DELETE FROM users WHERE id = $id");
+    $id = mysqli_real_escape_string($conn, $_GET['delete_id']);
+    mysqli_query($conn, "DELETE FROM users WHERE id = '$id'");
     header("Location: admin.php");
     exit();
 }
@@ -33,7 +43,7 @@ $users = mysqli_query($conn, "SELECT * FROM users");
     <div class="container mt-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Admin Panel</h1>
-            <a href="index.php" class="btn btn-secondary">Back to Store</a>
+            <a href="../index.php" class="btn btn-secondary">Back to Store</a>
         </div>
 
         <div class="card shadow">

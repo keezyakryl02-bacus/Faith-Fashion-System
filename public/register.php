@@ -1,5 +1,5 @@
 <?php
-include('CONFIG/db.php');
+include('../app/config/db.php');
 
 $error_message = "";
 $success_message = "";
